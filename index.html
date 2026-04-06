@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>任一 · 愿力之种</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=ZCOOL+XiaoWei&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#000}
+body{font-family:'Noto Sans SC','PingFang SC',sans-serif;color:#2C1810;-webkit-font-smoothing:antialiased}
+.page{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2.5rem;opacity:0;pointer-events:none;transition:opacity 0.8s ease;z-index:1}
+.page.active{opacity:1;pointer-events:auto;z-index:10}
+.page.exit{opacity:0;pointer-events:none;z-index:5}
+.bg-black{background:#000}
+.bg-night{background:radial-gradient(ellipse at 50% 85%,#0f1a0c 0%,#000 70%)}
+.bg-warm{background:#FAF6F0}
+.bg-warm-dim{background:#F0EBE2}
+.bg-warm-bright{background:#FFFCF5}
+.bg-deep-gray{background:#0a0a09}
+.bg-dawn{background:linear-gradient(180deg,#1a1a10 0%,#2a2218 50%,#3a3020 100%)}
+.bg-earth-end{background:linear-gradient(180deg,#2a2218 0%,#3a3020 40%,#4a4030 100%)}
+.bg-warm-glow{background:radial-gradient(ellipse at 50% 50%,#FFF8EE 0%,#FAF2E6 40%,#F5ECDA 100%)}
+.serif{font-family:'Noto Serif SC',serif}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeOutSlow{to{opacity:0}}
+@keyframes fadeOutCollapse{0%{opacity:1;max-height:500px;margin:0;overflow:hidden}50%{opacity:0;max-height:500px}100%{opacity:0;max-height:0;margin:0;padding:0;overflow:hidden}}
+
+/* P0 */
+#p0 .firefly{width:6px;height:6px;border-radius:50%;background:radial-gradient(circle,rgba(218,165,32,0.9) 0%,rgba(218,165,32,0) 70%);animation:fireflyPulse 3s ease-in-out infinite}
+@keyframes fireflyPulse{0%,100%{transform:scale(1);opacity:0.4}50%{transform:scale(1.8);opacity:0.9}}
+
+/* P1 */
+#p1 .stars{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='400' height='400' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='50' cy='30' r='0.6' fill='white' opacity='0.25'/%3E%3Ccircle cx='150' cy='80' r='0.4' fill='white' opacity='0.15'/%3E%3Ccircle cx='300' cy='50' r='0.5' fill='white' opacity='0.2'/%3E%3Ccircle cx='350' cy='150' r='0.3' fill='white' opacity='0.12'/%3E%3Ccircle cx='80' cy='200' r='0.5' fill='white' opacity='0.18'/%3E%3Ccircle cx='250' cy='180' r='0.4' fill='white' opacity='0.22'/%3E%3Ccircle cx='180' cy='350' r='0.3' fill='white' opacity='0.12'/%3E%3Ccircle cx='320' cy='300' r='0.5' fill='white' opacity='0.16'/%3E%3C/svg%3E");animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:0.3}to{opacity:0.7}}
+#p1 .soil{position:absolute;bottom:0;left:0;right:0;height:30vh;background:linear-gradient(to top,#1a1208 0%,#2a1f10 40%,transparent 100%);opacity:0.5}
+#p1 .sprout-wrap{position:relative;width:140px;height:140px;margin-bottom:2rem}
+#p1 .seed-dot{position:absolute;bottom:30px;left:50%;width:10px;height:8px;background:#5C4033;border-radius:50%;transform:translateX(-50%);opacity:0}
+#p1.active .seed-dot{animation:fadeIn 0.6s ease 0.3s forwards}
+#p1 .sprout-stem{position:absolute;bottom:34px;left:50%;width:3px;background:linear-gradient(to top,#4A7A2E,#7BC74D);transform:translateX(-50%);transform-origin:bottom;height:0}
+#p1.active .sprout-stem{animation:stemGrow 2s ease-out 0.8s forwards}
+@keyframes stemGrow{0%{height:0;opacity:0}20%{opacity:1}100%{height:55px;opacity:1}}
+#p1 .leaf{position:absolute;width:18px;height:26px;opacity:0}
+#p1 .leaf-l{bottom:76px;left:calc(50% - 20px);background:radial-gradient(ellipse at 70% 50%,#7BC74D,#4A7A2E);border-radius:50% 50% 50% 10%;transform:rotate(-35deg) scale(0)}
+#p1 .leaf-r{bottom:82px;left:calc(50% + 4px);background:radial-gradient(ellipse at 30% 50%,#7BC74D,#4A7A2E);border-radius:50% 50% 10% 50%;transform:rotate(35deg) scale(0)}
+#p1.active .leaf-l{animation:leafOpen 0.8s ease-out 2.2s forwards}
+#p1.active .leaf-r{animation:leafOpen 0.8s ease-out 2.5s forwards}
+@keyframes leafOpen{to{opacity:0.95;transform:rotate(var(--r)) scale(1)}}
+#p1 .leaf-l{--r:-35deg}#p1 .leaf-r{--r:35deg}
+#p1 .glow-ring{position:absolute;bottom:20px;left:50%;width:50px;height:50px;border-radius:50%;transform:translate(-50%,0);background:radial-gradient(circle,rgba(123,199,77,0.25) 0%,transparent 70%);opacity:0}
+#p1.active .glow-ring{animation:glowBreath 3s ease-in-out 2.8s infinite}
+@keyframes glowBreath{0%,100%{opacity:0;transform:translate(-50%,0) scale(0.7)}50%{opacity:1;transform:translate(-50%,0) scale(1.4)}}
+#p1 .title{font-family:'Noto Serif SC',serif;font-size:clamp(2rem,5.5vw,3.2rem);font-weight:900;color:#DAA520;letter-spacing:0.1em;text-shadow:0 0 40px rgba(218,165,32,0.25);opacity:0}
+#p1.active .title{animation:fadeUp 1.5s ease 3.2s forwards}
+#p1 .sub{font-size:clamp(0.8rem,1.8vw,1rem);color:rgba(196,149,106,0.6);font-weight:300;letter-spacing:0.2em;margin-top:0.5rem;opacity:0}
+#p1.active .sub{animation:fadeUp 1.2s ease 3.8s forwards}
+
+/* Quotes */
+.quote-text{font-family:'Noto Serif SC',serif;font-size:clamp(1.05rem,2.5vw,1.35rem);line-height:2.2;font-style:italic;color:#2C1810;max-width:580px;text-align:center;opacity:0}
+.page.active .quote-text{animation:fadeUp 0.8s ease 0.2s forwards}
+.insight-text{font-size:clamp(0.85rem,1.8vw,0.95rem);color:#5C4033;line-height:2;max-width:520px;text-align:center;margin-top:2rem;opacity:0}
+.page.active .insight-text{animation:fadeUp 0.8s ease 0.6s forwards}
+.insight-text strong{color:#2C1810;font-weight:700}
+.big-word{font-family:'Noto Serif SC',serif;font-size:clamp(3rem,8vw,5rem);font-weight:900;color:#3a2a1a;letter-spacing:0.15em;opacity:0}
+.page.active .big-word{animation:fadeUp 0.6s ease 0.2s forwards}
+
+/* P5 */
+.domino-list{display:flex;flex-direction:column;align-items:center;gap:0.5rem;margin-top:1.5rem;max-width:500px}
+.domino-item{font-size:clamp(0.82rem,1.6vw,0.92rem);color:#5C4033;letter-spacing:0.05em;opacity:0}
+#p5.active .domino-item:nth-child(1){animation:fadeUp 0.4s ease 0.4s forwards}
+#p5.active .domino-item:nth-child(2){animation:fadeUp 0.4s ease 0.6s forwards}
+#p5.active .domino-item:nth-child(3){animation:fadeUp 0.4s ease 0.8s forwards}
+#p5.active .domino-item:nth-child(4){animation:fadeUp 0.4s ease 1.0s forwards}
+#p5.active .domino-item:nth-child(5){animation:fadeUp 0.4s ease 1.2s forwards}
+#p5.active .domino-item:nth-child(6){animation:fadeUp 0.4s ease 1.4s forwards}
+.domino-bottom{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:1.5rem;max-width:520px;width:100%;gap:0.5rem}
+.domino-bottom .dp1,.domino-bottom .dp2{font-size:clamp(0.88rem,1.8vw,1rem);color:#5C4033;text-align:center;opacity:0}
+.domino-bottom .dp3{font-family:'Noto Serif SC',serif;font-size:clamp(1.15rem,2.6vw,1.45rem);font-weight:700;color:#6B5B2D;text-align:center;margin-top:0.3rem;opacity:0}
+#p5.active .dp1{animation:fadeUp 0.5s ease 1.7s forwards}
+#p5.active .dp2{animation:fadeUp 0.5s ease 2.2s forwards}
+#p5.active .dp3{animation:fadeUp 0.6s ease 2.7s forwards}
+
+/* P6 BARRAGE */
+.barrage-container{position:relative;width:100%;height:80vh;max-width:900px;overflow:hidden}
+.barrage-item{position:absolute;white-space:nowrap;opacity:0;font-family:'Noto Sans SC',sans-serif}
+#p6.active .barrage-item{animation:slamIn 0.15s cubic-bezier(.1,.8,.2,1) forwards,shake 0.1s linear infinite 0.15s}
+@keyframes slamIn{from{opacity:0;transform:scale(1.6) var(--rot)}to{opacity:1;transform:scale(1) var(--rot)}}
+@keyframes shake{0%{transform:translate(0,0) var(--rot)}25%{transform:translate(-2px,2px) var(--rot)}50%{transform:translate(2px,-2px) var(--rot)}75%{transform:translate(-2px,-1px) var(--rot)}100%{transform:translate(1px,2px) var(--rot)}}
+#p6.active.phase2 .barrage-item{animation:explodeOut 0.35s cubic-bezier(.4,0,1,1) forwards !important}
+@keyframes explodeOut{0%{opacity:1;transform:scale(1) var(--rot)}25%{opacity:0.5;transform:scale(1.5) var(--rot);filter:blur(2px)}100%{opacity:0;transform:scale(0.05) var(--rot);filter:blur(25px)}}
+#p6.active.phase2 .barrage-container{animation:screenShake 0.5s ease-out}
+@keyframes screenShake{0%{transform:translate(0,0)}8%{transform:translate(-12px,8px)}16%{transform:translate(10px,-6px)}24%{transform:translate(-7px,5px)}32%{transform:translate(5px,-3px)}50%{transform:translate(-2px,1px)}100%{transform:translate(0,0)}}
+.still-here{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Noto Serif SC',serif;font-size:clamp(2.5rem,6vw,3.5rem);font-weight:900;color:#7BC74D;opacity:0;z-index:5;text-shadow:0 0 40px rgba(123,199,77,0.35)}
+#p6.active.phase2 .still-here{animation:fadeUp 1s ease 0.8s forwards !important}
+
+/* P9 INFINITY */
+.infinity-wrap{width:100%;max-width:640px}
+.infinity-wrap svg{width:100%;height:auto;display:block}
+
+/* P10 HANDWRITE */
+#p10 .warm-overlay{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(255,235,200,0.15) 0%,transparent 70%);pointer-events:none}
+.handwrite-block{font-family:'Ma Shan Zheng','ZCOOL XiaoWei','Noto Serif SC',serif;font-size:clamp(1.1rem,2.4vw,1.3rem);line-height:2.6;color:#5C4033;max-width:480px;text-align:left;padding-left:2rem}
+.handwrite-block .hw-line{display:block;opacity:0}
+#p10.active .hw-line:nth-child(1){animation:fadeUp 0.6s ease 0.4s forwards}
+#p10.active .hw-line:nth-child(2){animation:fadeUp 0.6s ease 0.7s forwards}
+#p10.active .hw-line:nth-child(3){animation:fadeUp 0.6s ease 1.2s forwards}
+#p10.active .hw-line:nth-child(4){animation:fadeUp 0.6s ease 1.5s forwards}
+#p10.active .hw-line.last-line{animation:fadeUp 1.2s ease 2.2s forwards !important}
+.handwrite-block .last-line{display:block;margin-top:1.2rem;color:#C4854A;font-size:clamp(1.2rem,2.6vw,1.4rem);font-weight:600}
+
+/* P11 UNLOCKS */
+.unlock-intro{font-size:clamp(0.82rem,1.6vw,0.92rem);color:#8B7355;margin-bottom:2rem;text-align:center;opacity:0}
+.page.active .unlock-intro{animation:fadeUp 0.6s ease 0.2s forwards}
+.unlock-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;max-width:560px;width:100%}
+.unlock-card{text-align:center;padding:1.5rem 1rem;border:1px solid rgba(44,24,16,0.08);border-radius:12px;background:rgba(245,237,224,0.5);opacity:0}
+.page.active .unlock-card:nth-child(1){animation:fadeUp 0.5s ease 0.3s forwards}
+.page.active .unlock-card:nth-child(2){animation:fadeUp 0.5s ease 0.45s forwards}
+.page.active .unlock-card:nth-child(3){animation:fadeUp 0.5s ease 0.6s forwards}
+.page.active .unlock-card:nth-child(4){animation:fadeUp 0.5s ease 0.75s forwards}
+.unlock-card .uc-emoji{font-size:1.6rem;margin-bottom:0.4rem}
+.unlock-card .uc-role{font-family:'Noto Serif SC',serif;font-size:0.95rem;font-weight:700;color:#2C1810;margin-bottom:0.3rem}
+.unlock-card .uc-stuck{font-size:0.82rem;color:#8B7355;font-style:italic}
+
+/* P13 VOW */
+.vow-line{font-family:'Noto Serif SC',serif;font-size:clamp(1.2rem,3vw,1.7rem);font-weight:700;color:#7BC74D;line-height:2.2;text-shadow:0 0 25px rgba(123,199,77,0.2);text-align:center;opacity:0}
+#p13.active .vow-line:nth-child(1){animation:fadeUp 1s ease 0.5s forwards}
+#p13.active .vow-line:nth-child(2){animation:fadeUp 1s ease 2s forwards}
+#p13.active .vow-line:nth-child(3){animation:fadeUp 1s ease 3.5s forwards}
+#p13.active .vow-line:nth-child(4){animation:fadeUp 1s ease 4s forwards}
+
+/* P14 FINAL */
+#p14 .final-part1{text-align:center;opacity:0;max-width:580px;width:100%}
+#p14 .final-part3{text-align:center;opacity:0;max-width:580px;width:100%}
+#p14.active .final-part1{animation:fadeUp 1s ease 0.5s forwards}
+#p14.active.phase2 .final-part1{animation:fadeOutCollapse 1.5s ease forwards !important}
+#p14.active.phase2 .final-part3{animation:fadeUp 1s ease 1.5s forwards !important}
+#p14.active.phase2 .final-sig{animation:fadeIn 1s ease 5.5s forwards !important}
+.final-part1{font-size:clamp(1rem,2.2vw,1.15rem);color:rgba(196,149,106,0.75);line-height:2.2;text-align:center}
+.final-part3 .listen-pre{font-size:clamp(1rem,2vw,1.1rem);color:rgba(196,149,106,0.6);line-height:2;margin-bottom:1.2rem;text-align:center}
+.final-part3 .listen-word{font-family:'Noto Serif SC',serif;font-size:clamp(2.2rem,5vw,3rem);font-weight:900;color:#DAA520;letter-spacing:0.1em;text-shadow:0 0 30px rgba(218,165,32,0.25)}
+.final-sig{font-family:'Noto Serif SC',serif;font-size:clamp(1rem,2.2vw,1.2rem);color:#7BC74D;letter-spacing:0.2em;margin-top:2.5rem;text-align:center;opacity:0}
+
+.nav-hint{position:fixed;bottom:1.2rem;right:1.5rem;z-index:100;font-size:0.65rem;color:rgba(139,115,85,0.3);letter-spacing:0.15em}
+.page-counter{position:fixed;bottom:1.2rem;left:1.5rem;z-index:100;font-size:0.65rem;color:rgba(139,115,85,0.25);letter-spacing:0.1em}
+@media(max-width:640px){.page{padding:2rem 1.5rem}.unlock-grid{grid-template-columns:1fr;max-width:300px}.barrage-container{height:70vh}}
+</style>
+</head>
+<body>
+
+<div class="page bg-black active" id="p0"><div class="firefly"></div></div>
+
+<div class="page bg-night" id="p1">
+  <div class="stars"></div><div class="soil"></div>
+  <div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center">
+    <div class="sprout-wrap"><div class="seed-dot"></div><div class="sprout-stem"></div><div class="leaf leaf-l"></div><div class="leaf leaf-r"></div><div class="glow-ring"></div></div>
+    <div class="title serif">任一 · 愿力之种</div>
+    <div class="sub">我是谁 · 我要去哪里 · 我要怎么去</div>
+  </div>
+</div>
+
+<div class="page bg-warm" id="p2">
+  <div class="quote-text">"下大暴雨加冰雹，<br>我拿着伞拿着雨披出门接我妈。<br><br>我特别开心。<br><br>结果她把我臭骂了一顿——<br>你出来干嘛？"</div>
+</div>
+
+<div class="page bg-warm" id="p3">
+  <div class="big-word">「我来帮」</div>
+  <div class="insight-text">帮完别人，不要期待被看见。<br>这个模式，跟了我四十年。</div>
+</div>
+
+<div class="page bg-warm-dim" id="p4">
+  <div class="quote-text">"我从来没有怪过任何人。<br>我那个时候就跟自己说，<br>离婚是因为我自己不注意形象、<br>自己又胖、没有自信、没什么本事。"</div>
+  <div class="insight-text">我把所有的刀尖都对准了自己。<br>后来我才明白——<br><strong>我把能量全给了别人，一滴都没留给自己。</strong></div>
+</div>
+
+<div class="page bg-warm-bright" id="p5">
+  <div class="quote-text" style="margin-bottom:0.5rem">"我从小就跟别人不一样。<br>我不喜欢跟别人做一样的事情。"</div>
+  <div class="domino-list">
+    <div class="domino-item">普通学校不行 → 去体校</div>
+    <div class="domino-item">长跑出不了头 → 转竞走</div>
+    <div class="domino-item">体校没前途 → 回普通学校拿冠军</div>
+    <div class="domino-item">肯德基太累 → 去必胜客做同样的事</div>
+    <div class="domino-item">健美操太挤 → 学普拉提</div>
+    <div class="domino-item">别人看不上农业 → 我扶贫助农</div>
+  </div>
+  <div class="domino-bottom">
+    <div class="dp1">我天生就擅长找别人看不到的缝隙。</div>
+    <div class="dp2">循环餐桌，是我这辈子找到的最大的缝隙。</div>
+    <div class="dp3">循环餐桌，就是我等了七年的一副十三幺。</div>
+  </div>
+</div>
+
+<!-- P6 BARRAGE — center-clustered, extreme contrast -->
+<div class="page bg-deep-gray" id="p6">
+  <div class="barrage-container">
+    <!-- HUGE white — center clustered -->
+    <div class="barrage-item" style="top:12%;left:15%;font-size:clamp(2rem,5vw,3rem);font-weight:900;color:rgba(255,255,255,0.95);--rot:rotate(-4deg)">不就收破烂吗</div>
+    <div class="barrage-item" style="top:30%;left:18%;font-size:clamp(1.8rem,4.5vw,2.8rem);font-weight:900;color:rgba(255,255,255,0.93);--rot:rotate(3deg)">你离开我，你连奶粉都买不起</div>
+    <div class="barrage-item" style="top:48%;left:20%;font-size:clamp(1.9rem,4.8vw,2.9rem);font-weight:900;color:rgba(255,255,255,0.94);--rot:rotate(-2deg)">你连奶粉都买不起</div>
+    <div class="barrage-item" style="top:64%;left:22%;font-size:clamp(1.7rem,4.2vw,2.6rem);font-weight:900;color:rgba(255,255,255,0.92);--rot:rotate(5deg)">不就收破烂吗</div>
+    <div class="barrage-item" style="top:80%;left:12%;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:900;color:rgba(255,255,255,0.9);--rot:rotate(-6deg)">你一个小白指什么手画什么脚</div>
+    <!-- Medium gray — filling gaps -->
+    <div class="barrage-item" style="top:8%;left:50%;font-size:clamp(0.7rem,1.2vw,0.85rem);color:rgba(180,175,165,0.6);--rot:rotate(8deg)">你累不累啊</div>
+    <div class="barrage-item" style="top:18%;left:55%;font-size:clamp(0.9rem,1.8vw,1.1rem);color:rgba(200,195,185,0.7);--rot:rotate(-10deg)">你也做不出来什么事情</div>
+    <div class="barrage-item" style="top:25%;left:60%;font-size:clamp(0.65rem,1.1vw,0.78rem);color:rgba(170,165,155,0.55);--rot:rotate(14deg)">你得赶紧上班了</div>
+    <div class="barrage-item" style="top:36%;left:55%;font-size:clamp(1rem,2vw,1.2rem);font-weight:700;color:rgba(210,205,195,0.78);--rot:rotate(-5deg)">你来抢饭碗的吧</div>
+    <div class="barrage-item" style="top:42%;left:58%;font-size:clamp(0.7rem,1.2vw,0.82rem);color:rgba(175,170,160,0.58);--rot:rotate(12deg)">你累不累啊</div>
+    <div class="barrage-item" style="top:52%;left:55%;font-size:clamp(0.85rem,1.6vw,1rem);color:rgba(195,190,180,0.68);--rot:rotate(-8deg)">你也做不出来什么事情</div>
+    <div class="barrage-item" style="top:56%;left:50%;font-size:clamp(0.65rem,1vw,0.75rem);color:rgba(165,160,150,0.5);--rot:rotate(15deg)">你不能你不能</div>
+    <div class="barrage-item" style="top:70%;left:52%;font-size:clamp(0.9rem,1.7vw,1.05rem);font-weight:700;color:rgba(205,200,190,0.72);--rot:rotate(-12deg)">你来抢饭碗的吧</div>
+    <div class="barrage-item" style="top:74%;left:58%;font-size:clamp(0.7rem,1.2vw,0.8rem);color:rgba(180,175,165,0.6);--rot:rotate(10deg)">你得赶紧上班了</div>
+    <div class="barrage-item" style="top:85%;left:48%;font-size:clamp(0.8rem,1.5vw,0.95rem);color:rgba(190,185,175,0.65);--rot:rotate(-7deg)">你连奶粉都买不起</div>
+    <div class="barrage-item" style="top:22%;left:12%;font-size:clamp(0.65rem,1vw,0.75rem);color:rgba(165,160,150,0.5);--rot:rotate(11deg)">你累不累啊</div>
+    <div class="barrage-item" style="top:58%;left:12%;font-size:clamp(0.7rem,1.1vw,0.8rem);color:rgba(175,170,160,0.55);--rot:rotate(-13deg)">你也做不出来什么事情</div>
+    <div class="barrage-item" style="top:90%;left:35%;font-size:clamp(0.65rem,1vw,0.75rem);color:rgba(160,155,145,0.48);--rot:rotate(9deg)">你不能你不能</div>
+    <div class="still-here">我还在。</div>
+  </div>
+</div>
+
+<div class="page bg-warm" id="p7">
+  <div class="quote-text" style="font-style:normal;font-weight:700;font-size:clamp(1.3rem,3vw,1.8rem);color:#3a5a20">七年暗河，我终于看见出海口。</div>
+</div>
+
+<div class="page bg-warm" id="p8">
+  <div style="opacity:0;text-align:center" class="mission-word">
+    <span class="serif" style="font-size:clamp(2.5rem,7vw,4.5rem);font-weight:900;color:#2D5016;letter-spacing:0.12em">让废物换好物</span>
+  </div>
+</div>
+
+<div class="page bg-warm" id="p9">
+  <div class="infinity-wrap">
+    <svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="lGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#8B5E3C"/><stop offset="30%" style="stop-color:#2D5016"/><stop offset="70%" style="stop-color:#2D5016"/><stop offset="100%" style="stop-color:#8B5E3C"/></linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <path d="M320,150 C320,65 435,20 500,65 C565,110 565,190 500,235 C435,280 320,235 320,150 C320,65 205,20 140,65 C75,110 75,190 140,235 C205,280 320,235 320,150" fill="none" stroke="url(#lGrad)" stroke-width="2" opacity="0.22"/>
+      <circle r="4.5" fill="#DAA520" opacity="0.85" filter="url(#glow)"><animateMotion dur="9s" repeatCount="indefinite" path="M320,150 C320,65 435,20 500,65 C565,110 565,190 500,235 C435,280 320,235 320,150 C320,65 205,20 140,65 C75,110 75,190 140,235 C205,280 320,235 320,150"/></circle>
+      <circle r="3" fill="#7BC74D" opacity="0.6"><animateMotion dur="9s" begin="-3s" repeatCount="indefinite" path="M320,150 C320,65 435,20 500,65 C565,110 565,190 500,235 C435,280 320,235 320,150 C320,65 205,20 140,65 C75,110 75,190 140,235 C205,280 320,235 320,150"/></circle>
+      <circle r="2.5" fill="#C4956A" opacity="0.5"><animateMotion dur="9s" begin="-6s" repeatCount="indefinite" path="M320,150 C320,65 435,20 500,65 C565,110 565,190 500,235 C435,280 320,235 320,150 C320,65 205,20 140,65 C75,110 75,190 140,235 C205,280 320,235 320,150"/></circle>
+      <text x="140" y="108" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="14" font-weight="700" fill="#8B5E3C">废 物</text>
+      <text x="140" y="127" text-anchor="middle" font-size="10" fill="#8B7355">内疚 → 释然</text>
+      <text x="140" y="192" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="11" fill="#5C4033">城乡居民</text>
+      <text x="140" y="210" text-anchor="middle" font-size="20">👕</text>
+      <circle cx="320" cy="150" r="30" fill="#FAF6F0" stroke="#2D5016" stroke-width="2"/>
+      <circle cx="320" cy="150" r="30" fill="none" stroke="#7BC74D" stroke-width="1" opacity="0.2"><animate attributeName="r" values="30;38;30" dur="4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.2;0.05;0.2" dur="4s" repeatCount="indefinite"/></circle>
+      <text x="320" y="145" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="12" font-weight="700" fill="#2D5016">服务站</text>
+      <text x="320" y="162" text-anchor="middle" font-size="9" fill="#8B7355">任一的原点</text>
+      <text x="500" y="108" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="14" font-weight="700" fill="#2D5016">好 物</text>
+      <text x="500" y="127" text-anchor="middle" font-size="10" fill="#8B7355">怀疑 → 被验证</text>
+      <text x="500" y="192" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="11" fill="#5C4033">头雁基地</text>
+      <text x="500" y="210" text-anchor="middle" font-size="20">🌾</text>
+      <text x="320" y="28" text-anchor="middle" font-size="10" fill="#B8860B" font-weight="500">政府 · 乡村振兴 · 无废城市 · 绿色双碳</text>
+      <text x="320" y="288" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="11" fill="#2D5016" font-weight="700">∞ 每转一圈，信任加深一层</text>
+    </svg>
+  </div>
+</div>
+
+<div class="page bg-warm-glow" id="p10">
+  <div class="warm-overlay"></div>
+  <div class="handwrite-block">
+    <span class="hw-line">阿姨骑着三轮车来，</span>
+    <span class="hw-line">车上装满了旧衣服、旧物件。</span>
+    <span class="hw-line" style="margin-top:0.8rem;display:block">一个小时后，她走了。</span>
+    <span class="hw-line">怀里抱着一袋大米、一包盐。</span>
+    <span class="hw-line last-line">她笑得像个孩子。</span>
+  </div>
+</div>
+
+<div class="page bg-warm" id="p11">
+  <div class="unlock-intro">我的客户不是被广告吸引来的。她们是被卡住的人。</div>
+  <div class="unlock-grid">
+    <div class="unlock-card"><div class="uc-emoji">👕</div><div class="uc-role">城乡居民</div><div class="uc-stuck">卡在内疚里</div></div>
+    <div class="unlock-card"><div class="uc-emoji">🌾</div><div class="uc-role">头雁 / 新农人</div><div class="uc-stuck">卡在自我怀疑里</div></div>
+    <div class="unlock-card"><div class="uc-emoji">🏪</div><div class="uc-role">社区超市</div><div class="uc-stuck">卡在获客焦虑里</div></div>
+    <div class="unlock-card"><div class="uc-emoji">🏛️</div><div class="uc-role">政府</div><div class="uc-stuck">卡在KPI焦虑里</div></div>
+  </div>
+</div>
+
+<div class="page bg-black" id="p12"></div>
+
+<div class="page bg-dawn" id="p13">
+  <div style="max-width:600px">
+    <div class="vow-line">有人想把人类带到火星。</div>
+    <div class="vow-line">我要让人类留在地球。</div>
+    <div class="vow-line" style="margin-top:0.8rem">从一桌好饭开始，</div>
+    <div class="vow-line">修复我们与这颗星球的关系。</div>
+  </div>
+</div>
+
+<!-- P14 FINAL — corrected structure -->
+<div class="page bg-earth-end" id="p14">
+  <div class="final-part1">我用七年才说清楚这件事。<br>现在我终于说清楚了。<br><br>那个暴雨中拿着伞跑出去的小女孩，<br>我终于不需要等别人的认可了。<br><br>因为我找到了一件大事——<br><span style="font-size:clamp(1.15rem,2.5vw,1.35rem);color:rgba(220,190,150,0.9);font-weight:700">大到足以配得上我所有的伤痛和所有的勇气。</span></div>
+  <div class="final-part3" style="opacity:0">
+    <div class="listen-pre">我的故事讲完了。<br>但我有一种感觉——你心里也有一个故事，还没有人听过。</div>
+    <div class="listen-word">我想听</div>
+  </div>
+  <div class="final-sig" style="opacity:0">我是任一 · 只做唯一</div>
+</div>
+
+<div class="nav-hint">← → 翻页</div>
+<div class="page-counter" id="pageCounter"></div>
+
+<script>
+const pages=document.querySelectorAll('.page');
+let current=0;const total=pages.length;
+let transitioning=false;let timers={};
+function clearTimers(){Object.values(timers).forEach(t=>clearTimeout(t));timers={}}
+function updateCounter(){document.getElementById('pageCounter').textContent=current+' / '+(total-1)}
+function goTo(n){
+  if(n<0||n>=total||transitioning)return;
+  transitioning=true;clearTimers();
+  const old=pages[current];old.classList.remove('active');old.classList.add('exit');
+  current=n;const next=pages[current];
+  setTimeout(()=>{
+    old.classList.remove('exit','phase2');
+    next.classList.add('active');updateCounter();
+    if(current===6)triggerBarrage();
+    if(current===8)triggerMission();
+    if(current===12)triggerBlack();
+    if(current===14)triggerFinal();
+    setTimeout(()=>{transitioning=false},400);
+  },600);
+}
+function triggerBarrage(){
+  const p=pages[6];const items=p.querySelectorAll('.barrage-item');
+  items.forEach((item,i)=>{
+    let d;
+    if(i<3)d=i*0.25;
+    else if(i<5)d=0.75+(i-3)*0.2;
+    else if(i<10)d=1.15+(i-5)*0.12;
+    else if(i<14)d=1.75+(i-10)*0.08;
+    else d=2.07+(i-14)*0.05;
+    item.style.animationDelay=d+'s,'+d+'s';
+  });
+  timers.p6=setTimeout(()=>{p.classList.add('phase2')},3500);
+}
+function triggerMission(){
+  const el=pages[8].querySelector('.mission-word');el.style.opacity='0';
+  setTimeout(()=>{el.style.transition='opacity 0.5s ease';el.style.opacity='1'},200);
+}
+function triggerBlack(){timers.p12=setTimeout(()=>{goTo(13)},3000)}
+function triggerFinal(){timers.p14=setTimeout(()=>{pages[14].classList.add('phase2')},8000)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' '){e.preventDefault();goTo(current+1)}
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();goTo(current-1)}
+});
+let tx=0,ty=0;
+document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY});
+document.addEventListener('touchend',e=>{
+  const dx=tx-e.changedTouches[0].clientX,dy=ty-e.changedTouches[0].clientY;
+  if(Math.abs(dy)>40||Math.abs(dx)>40){if(dy>0||dx>0)goTo(current+1);else goTo(current-1)}
+});
+document.addEventListener('click',e=>{if(e.clientX>window.innerWidth*0.3)goTo(current+1);else goTo(current-1)});
+updateCounter();
+</script>
+</body>
+</html>
